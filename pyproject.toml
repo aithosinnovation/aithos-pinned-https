@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aithos-pinned-https"
+version = "0.1.0"
+description = "Pinned public HTTPS extraction with robots preflight"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+
+[project.scripts]
+aithos-pinned-https = "aithos_pinned_https.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aithos_pinned_https*"]
