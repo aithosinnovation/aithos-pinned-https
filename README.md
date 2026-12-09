@@ -4,7 +4,7 @@ A small Python library and CLI that extract readable text from a public HTTPS pa
 
 ## Install
 
-Requires Python 3.11 or newer. The runtime uses only the standard library.
+Requires Python 3.11 or newer. The release was tested on Linux with Python 3.12. The runtime uses only the standard library.
 
 ```sh
 git clone https://github.com/aithosinnovation/aithos-pinned-https.git
@@ -51,7 +51,7 @@ Tests use synthetic HTTP responses or a local socket pair. CI runs the suite wit
 ## Limits
 
 - The extractor reads static HTML. JavaScript rendering, authentication, aggregation, and Firecrawl service calls are outside this release.
-- Redirects must stay on the exact HTTPS origin. DNS and address checks are conservative and can reject some otherwise reachable hosts. System DNS resolution cannot be interrupted by the HTTP deadline.
+- Redirects must stay on the exact HTTPS origin. DNS and address checks are conservative and can reject some otherwise reachable hosts. System DNS resolution cannot be interrupted by the HTTP deadline. All 6to4 and Teredo addresses are blocked. IPv6-only TLS was outside the release tests. macOS is expected to work, and Windows remains untested.
 - Robots interpretation uses Python's standard library. Robots compliance does not establish legal permission to fetch or reuse content.
 - Returned text is untrusted. Use explicit URL allowlists and network isolation when adding this library to an application that accepts arbitrary input. The connection factory is an offline test seam for trusted code.
 
